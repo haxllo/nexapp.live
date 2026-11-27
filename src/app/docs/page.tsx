@@ -35,16 +35,16 @@ const syntax = [
   ["plain text", "Fuzzy match across apps, files, and folders"],
   ["> action", "Command mode"],
   ["@apps, @files, @folders", "Narrow the search scope"],
-  ["kind:file, ext:md", "Filter by type or extension"],
+  ["@files, ext:md", "Narrow the scope or filter by extension"],
   ["modified:week", "Filter by date"],
   ["-term, AND, OR, NOT", "Exclude and combine terms"],
 ];
 
 const commands = [
-  ["nex --status", "Check whether Nex is running"],
-  ["nex --quit", "Stop the running instance"],
-  ["nex --restart", "Restart the instance"],
-  ["nex --diagnostics-bundle", "Write a diagnostics zip"],
+  ["NexUIProcess.exe --status", "Check whether Nex is running"],
+  ["NexUIProcess.exe --quit", "Stop the running instance"],
+  ["NexUIProcess.exe --restart", "Restart the instance"],
+  ["NexUIProcess.exe --diagnostics-bundle", "Write a diagnostics zip"],
 ];
 
 export default function DocsPage() {

@@ -474,13 +474,7 @@ export function LauncherDemo() {
       scope = "folder";
       term = term.replace(/^@folders\s*/i, "");
     }
-    const kind = term.match(/\bkind:(app|file|folder)\b/i);
-    if (kind && scope === "all") {
-      scope = kind[1].toLowerCase() as "app" | "file" | "folder";
-      term = term.replace(kind[0], " ");
-    }
-    return { command: false, scope, term: term.trim() };
-  }, [query]);
+    return { command: false, scope, term: term.trim() };  }, [query]);
 
   const calculation = useMemo(() => {
     if (parsed.command || !parsed.term) return null;

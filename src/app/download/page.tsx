@@ -15,8 +15,8 @@ export const metadata: Metadata = {
 
 const sourceBuildLines: CodeLine[] = `git clone https://github.com/haxllo/nex.git
 cd nex
-cargo build --release --bin Nex --bin NexHelper
-.\\target\\release\\Nex.exe`
+cargo build --release --bin NexUIProcess --bin NexIndexerProcess --bin NexHelper
+.\\target\\release\\NexUIProcess.exe`
   .split("\n")
   .map((text) => [{ text, raw: true }]);
 
@@ -24,14 +24,15 @@ const requirements = [
   ["System", "Windows 10 or 11, 64-bit"],
   ["Runtime", "WebView2, bundled with Windows 11"],
   ["Memory", "72 MB active target, configurable"],
-  ["Disk", "6.9 MB installer"],
+  ["Disk", "9.6 MB installer"],
+  ["Elevation", "One UAC prompt for the helper"],
   ["License", "MIT, source available"],
 ];
 
 const afterInstall = [
   {
     title: "The installer runs and Nex starts in the background",
-    body: "There is no window until you ask for one. A tray icon takes over from there.",
+    body: "There is no window until you ask for one. Windows asks once to run the helper elevated, which is what lets the hotkey work over Task Manager and Settings.",
   },
   {
     title: "Press Win",
@@ -51,7 +52,7 @@ export default function DownloadPage() {
       <PageIntro
         label="Download"
         title="Nex on Windows."
-        lede="Windows 10 or 11, 64-bit. The installer is 6.9 MB, and Nex starts in the background with the Win key already wired up."
+        lede="Windows 10 or 11, 64-bit. The installer is 9.6 MB, and Nex starts in the background with the Win key already wired up."
       >
         <div className="pg-actions">
           <Button
@@ -159,11 +160,12 @@ export default function DownloadPage() {
             <section className="pg-block" style={{ marginTop: 72 }}>
               <div className="pg-label">
 <span>Build from source</span>
-                <p>Rust 1.85 or newer.</p>
+                <p>Rust stable, MSVC or GNU toolchain.</p>
               </div>
               <p style={{ maxWidth: "56ch", fontSize: 13.5, lineHeight: 1.65, color: "var(--ln-text-3)" }}>
-                The two binaries are the app and the helper that owns activation and
-                allowlisted key simulation.
+                The three binaries are the panel, the indexer that owns discovery and
+                the SQLite index, and the helper that owns activation and allowlisted key
+                simulation.
               </p>
               <div style={{ marginTop: 20 }}>
                 <CodeBlock variant="ln" title="PowerShell" lines={sourceBuildLines} />
@@ -192,12 +194,12 @@ export default function DownloadPage() {
                   <span>config</span>
                 </div>
                 <div>
-                  <span className="pg-key">%APPDATA%\Nex\index.tantivy</span>
+                  <span className="pg-key">%APPDATA%\Nex\index.sqlite3</span>
                   <span>index</span>
                 </div>
               </div>
               <p style={{ marginTop: 12 }}>
-                Settings hot-reload in about a second. The hotkey and the index path need a
+                Settings hot-reload in about a second, including the hotkey. The index path needs a
                 restart.
               </p>
             </div>

@@ -50,7 +50,7 @@ export function Principles() {
                       style={{ width: "30%", animationDelay: "0ms", display: "block" }}
                     />
                   </span>
-                  <b>7.1 MB</b>
+                  <b>9.6 MB</b>
                 </div>
                 <div className="ln-meter-row is-nex">
                   <span>Memory</span>
@@ -70,14 +70,14 @@ export function Principles() {
                       style={{ width: "84%", animationDelay: "240ms", display: "block" }}
                     />
                   </span>
-                  <b>120k</b>
+                  <b>500k</b>
                 </div>
               </div>
             </div>
             <div className="ln-card-body">
               <h3>Built in Rust</h3>
               <p>
-                Search, indexing, hotkey and tray in a native core. A 7 MB installer with a
+                Search, indexing, hotkey and tray in a native core. A 9.6 MB installer with a
                 72 MB active memory target.
               </p>
             </div>
@@ -98,7 +98,7 @@ export function Principles() {
                 <div>
                   <span className="k">grid_view</span>
                   {" = "}
-                  <span className="b">true</span>
+                  <span className="b">false</span>
                 </div>
                 <div>
                   <span className="k">plugins_enabled</span>

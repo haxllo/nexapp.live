@@ -8,7 +8,7 @@ import { featureGroups } from "@/lib/features";
 export const metadata: Metadata = {
   title: "Features",
   description:
-    "Fuzzy search, the Everything SDK, Quick Launch, actions, file creation, the query DSL, chat, the glass panel, and the engineering underneath.",
+    "Fuzzy search, NTFS discovery, Quick Launch, actions, file creation, the query DSL, a chat that edits files, media, the glass panel, and the engineering underneath.",
 };
 
 export default function FeaturesPage() {
@@ -17,7 +17,7 @@ export default function FeaturesPage() {
       <PageIntro
         label="Features"
         title="One field, and everything it reaches."
-        lede="Nex is a launcher, so search is the point. What sits behind the search is the rest of the machine: apps, files, actions, arithmetic, links, clipboard, media, and a chat that reads the files you hand it."
+        lede="Nex is a launcher, so search is the point. What sits behind the search is the rest of the machine: apps, files, actions, arithmetic, links, clipboard, media, and a chat that reads, writes, and runs commands with your approval."
       >
         <div className="pg-actions">
           <Link

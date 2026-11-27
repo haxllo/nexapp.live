@@ -11,13 +11,18 @@ max_results = 20
 search_mode_default = "all"
 
 panel_background = "glass"
-grid_view = true
+view_mode = "compact"
+grid_view = false
 game_mode_enabled = false
 
 show_files = true
 show_folders = true
+discovery_max_depth = 0
 file_discovery_backend = "auto"
 web_search_provider = "google"
+
+index_max_items_total = 500000
+index_max_items_per_root = 200000
 
 create_actions_enabled = true
 default_create_dir = ""
@@ -30,9 +35,9 @@ plugins_safe_mode = true
 
 [quick_launch]
 enabled = true
-max_items = 9
+max_items = 6
 pinned = []
-auto_fill = false`;
+auto_fill = true`;
 
 export const metadata: Metadata = {
   title: "Configuration",
@@ -45,7 +50,7 @@ export default function ConfigurationPage() {
     <>
       <div className="pg-doc-head">
         <h1>Configuration</h1>
-        <p>One TOML file. Save it and most changes apply about a second later. The hotkey and the index path need a restart.</p>
+        <p>One TOML file. Save it and most changes apply about a second later. Only the index path needs a restart.</p>
       </div>
 
       <div className="config-path mt-8" data-testid="configuration-file-path">

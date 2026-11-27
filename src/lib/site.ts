@@ -14,10 +14,10 @@ export const NAV_LINKS = [
 ] as const;
 
 export const LATEST = {
-  version: "2.30.0",
-  tag: "v2.30.0",
-  date: "2026-10-21",
-  title: "A faster, steadier glass panel",
-  headline: "A little less friction.",
-  installerSize: "6.9 MB",
+  version: "3.4.1",
+  tag: "v3.4.1",
+  date: "2026-11-27",
+  title: "A frosted panel to choose",
+  headline: "Acrylic joins the panel",
+  installerSize: "9.6 MB",
 } as const;

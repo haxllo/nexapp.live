@@ -55,7 +55,7 @@ export function Capabilities() {
                 <span className="ln-chip is-accent">@apps</span>
                 <span className="ln-chip is-accent">@files</span>
                 <span className="ln-chip is-accent">@folders</span>
-                <span className="ln-chip ">kind:pdf</span>
+                <span className="ln-chip ">ext:pdf</span>
                 <span className="ln-chip ">modified:week</span>
                 <span className="ln-chip is-neg">-node_modules</span>
               </div>
@@ -74,17 +74,17 @@ export function Capabilities() {
                   file_discovery_backend = <em>{'"auto"'}</em>
                 </div>
                 <div className="ln-flow-steps">
-                  <span className="is-on">everything</span>
+                  <span className="is-on">NTFS MFT</span>
                   <i />
                   <span>walkdir fallback</span>
                 </div>
               </div>
             </div>
             <span className="ln-cell-num">02</span>
-            <h3>Everything SDK, when it is running</h3>
+            <h3>Read the drive, not every folder</h3>
             <p>
-              With Voidtools Everything installed, file results come from its index.
-              Without it, Nex walks your roots and watches for changes.
+              On NTFS drives Nex reads the master file table and watches for changes.
+              Where that does not pay off, it walks your roots instead.
             </p>
           </article>
           <article className="ln-cell" data-testid="capability-3">

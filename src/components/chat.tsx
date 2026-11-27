@@ -13,8 +13,8 @@ type Fact = {
 
 const facts: Fact[] = [
   {
-    title: "Attach the files",
-    body: "Up to three small text files travel with the message you send. Nothing else is read.",
+    title: "Point it at a folder",
+    body: "A conversation can carry a working folder. Ask for last week's invoices by name and Nex finds them in the index, without a path.",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -70,11 +70,12 @@ export function ChatStory() {
               <span className="ln-num">3.0</span>
               Chat
             </span>
-            <h2 className="ln-h2">Ask your PC a question.</h2>
+            <h2 className="ln-h2">Ask your PC to do the thing.</h2>
             <p className="ln-lede">
               <strong>The same panel, a different surface.</strong>{" "}
-              Bring your own endpoint, attach up to three text files, and keep the
-              conversation in a local workspace.
+              Bring your own endpoint and give the chat a folder. It reads, writes, moves,
+              and runs commands there, with a card to approve every step that touches the
+              disk.
             </p>
             <div className="ln-points">
               {facts.map((fact) => (

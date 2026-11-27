@@ -25,12 +25,17 @@ const configLines: CodeLine[] = [
     { text: " = ", className: "tk-p" },
     { text: '"glass"', className: "tk-s" },
     { text: "   ", raw: true },
-    { text: "# glass | black | white", className: "tk-c" },
+    { text: "# glass | acrylic | black | white", className: "tk-c" },
+  ],
+  [
+    { text: "view_mode", className: "tk-k" },
+    { text: " = ", className: "tk-p" },
+    { text: '"compact"', className: "tk-s" },
   ],
   [
     { text: "grid_view", className: "tk-k" },
     { text: " = ", className: "tk-p" },
-    { text: "true", className: "tk-b" },
+    { text: "false", className: "tk-b" },
   ],
   [
     { text: "game_mode_enabled", className: "tk-k" },
@@ -47,12 +52,12 @@ const configLines: CodeLine[] = [
   [
     { text: "max_items", className: "tk-k" },
     { text: " = ", className: "tk-p" },
-    { text: "9", className: "tk-b" },
+    { text: "6", className: "tk-b" },
   ],
   [
     { text: "auto_fill", className: "tk-k" },
     { text: " = ", className: "tk-p" },
-    { text: "false", className: "tk-b" },
+    { text: "true", className: "tk-b" },
   ],
   [{ text: " " }],
   [
@@ -81,8 +86,8 @@ export function ConfigurationSection() {
             <h2 className="ln-h2">It is a text file. Of course it is.</h2>
             <p className="ln-lede">
               <strong>Every setting lives in a TOML file</strong> you can read, diff, and
-              keep in your dotfiles. Save it and most changes apply about a second later.
-              The hotkey and the index path need a restart.
+              keep in your dotfiles. Save it and most changes apply about a second later,
+              including the hotkey. The index path needs a restart.
             </p>
             <div className="ln-links">
               <Link

@@ -19,16 +19,16 @@ export const featureGroups: FeatureGroup[] = [
       {
         title: "Scopes and the query DSL",
         body: "Narrow the pool with a prefix, then keep typing. Combine filters with AND, OR, NOT, or exclude terms with a leading minus.",
-        detail: "@apps, @files, kind:pdf, modified:week, -node_modules",
+        detail: "@apps, @files, ext:pdf, modified:week, -node_modules",
       },
       {
-        title: "Everything SDK",
-        body: "If Voidtools Everything is running, file results come from its index. If it is not, Nex walks your discovery roots instead.",
+        title: "NTFS discovery",
+        body: "On NTFS drives Nex reads the master file table instead of walking every folder, then falls back to a directory walk where that does not pay off. Watchers keep the result current.",
         detail: 'file_discovery_backend = "auto"',
       },
       {
         title: "A live index",
-        body: "Roots are walked once, then watched. Files that appear while Nex is running show up without a manual reindex.",
+        body: "A separate indexer process reads your roots once and watches them. Files that appear while Nex is running show up without a manual reindex, and discovery stays off the panel's thread.",
       },
     ],
   },
@@ -40,7 +40,7 @@ export const featureGroups: FeatureGroup[] = [
       {
         title: "Quick Launch",
         body: "Pinned apps appear when the query is empty, in the order you set. Auto-fill can top up the remaining slots from usage.",
-        detail: "quick_launch.max_items = 9",
+        detail: "quick_launch.max_items = 6",
       },
       {
         title: "Actions",
@@ -73,14 +73,14 @@ export const featureGroups: FeatureGroup[] = [
     lede: "A real window, drawn the way the rest of the desktop is drawn.",
     items: [
       {
-        title: "Glass, black, or white",
-        body: "The glass layer captures the desktop behind the panel and bends it into the rim, with a contact shadow underneath. Opaque modes skip that work entirely.",
-        detail: 'panel_background = "glass" | "black" | "white"',
+        title: "Glass, acrylic, black, or white",
+        body: "Glass captures the desktop behind the panel and bends it into the rim. Acrylic frosts the same backdrop evenly, with no lens. Opaque modes skip that work entirely.",
+        detail: 'panel_background = "glass" | "acrylic" | "black" | "white"',
       },
       {
-        title: "Grid or list",
-        body: "Grid view is the default: results appear as a wall of icons for people who aim by sight instead of by name. Turn it off for rows.",
-        detail: "grid_view = true",
+        title: "Compact or expanded",
+        body: "Compact opens as a bare search field until you type. Expanded shows the idle app list, with Quick Launch filled. Applications can be tiles or rows; files and actions stay as rows.",
+        detail: 'view_mode = "compact" · grid_view = false',
       },
       {
         title: "Keyboard first, mouse welcome",
@@ -92,8 +92,9 @@ export const featureGroups: FeatureGroup[] = [
         detail: "game_mode_enabled = false",
       },
       {
-        title: "Chat, in the same panel",
-        body: "Attach up to three small text files, include basic PC facts on request, and send the message to your own OpenAI-compatible endpoint.",
+        title: "An assistant with hands",
+        body: "Chat reads a file, writes one, makes a folder, moves something, or runs PowerShell. Every step that touches the disk arrives as a card you can refuse, and a delete goes to the Recycle Bin.",
+        detail: "Tab opens Chat",
       },
       {
         title: "Media and power",
@@ -107,8 +108,8 @@ export const featureGroups: FeatureGroup[] = [
     lede: "Short paths, small surfaces, and no background work on the critical keystroke.",
     items: [
       {
-        title: "Rust core, WebView2 face",
-        body: "A Rust process owns the hotkey, index, and window. The interface is HTML rendered in WebView2, embedded in the binary and served over a custom protocol.",
+        title: "Three processes, one panel",
+        body: "NexUIProcess draws the panel and runs search. NexIndexerProcess owns discovery, watchers, and the SQLite index. NexHelper brokers the hotkey and allowlisted input, elevated.",
       },
       {
         title: "Warm, then released",
@@ -116,12 +117,12 @@ export const featureGroups: FeatureGroup[] = [
       },
       {
         title: "Updates without nagging",
-        body: "Update checks run in the background. A pill appears only when there is something to install, and the app can roll back.",
+        body: "The updater is part of Nex. Checks run in the background, a pill appears only when there is something to install, and a failed install puts the previous version back.",
       },
       {
         title: "Diagnostics you opt into",
         body: "A diagnostics bundle is a command away. Raw config and recent logs stay out of it unless you opt in.",
-        detail: "nex --diagnostics-bundle",
+        detail: "NexUIProcess.exe --diagnostics-bundle",
       },
       {
         title: "A helper for the hard keys",
@@ -129,7 +130,7 @@ export const featureGroups: FeatureGroup[] = [
       },
       {
         title: "Local state",
-        body: "History, bookmarks, and settings live in SQLite with WAL mode. The config is a plain TOML file that hot-reloads in about a second.",
+        body: "History, bookmarks, and settings live in SQLite with WAL mode, and the file index is SQLite too. The config is a plain TOML file that hot-reloads in about a second.",
       },
     ],
   },

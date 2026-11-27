@@ -5,7 +5,7 @@ import { Check, X } from "@phosphor-icons/react";
 
 type Message = { id: number; text: string };
 
-const suggestions = ["Think through an idea", "Explain something clearly"];
+const suggestions = ["Open last week's invoices", "Summarise this folder"];
 
 type ChatPrefix = "chat" | "story-chat";
 

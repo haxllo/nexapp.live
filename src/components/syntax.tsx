@@ -86,9 +86,9 @@ const examples: Example[] = [
     ],
   },
   {
-    code: "kind:pdf modified:week",
+    code: "ext:pdf modified:week",
     title: "Query DSL",
-    body: "Filter by type, extension, or date. AND, OR, NOT, and -term all work.",
+    body: "Filter by extension or date. AND, OR, NOT, and -term all work.",
     group: "Files · this week",
     rows: [
       { icon: "file", tone: "is-file", title: "invoice-0612.pdf", subtitle: "Downloads" },

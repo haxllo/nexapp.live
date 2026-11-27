@@ -11,13 +11,13 @@ export const metadata: Metadata = {
 
 const sourceBuild = `git clone https://github.com/haxllo/nex.git
 cd nex
-cargo build --release --bin Nex --bin NexHelper
-.\\target\\release\\Nex.exe`;
+cargo build --release --bin NexUIProcess --bin NexIndexerProcess --bin NexHelper
+.\\target\\release\\NexUIProcess.exe`;
 
-const cli = `nex --status              # is it running
-nex --quit                # stop the instance
-nex --restart             # restart the instance
-nex --diagnostics-bundle  # write a diagnostics zip`;
+const cli = `NexUIProcess.exe --status              # is it running
+NexUIProcess.exe --quit                # stop the instance
+NexUIProcess.exe --restart             # restart the instance
+NexUIProcess.exe --diagnostics-bundle  # write a diagnostics zip`;
 
 export default function GettingStartedPage() {
   return (
@@ -35,7 +35,7 @@ export default function GettingStartedPage() {
             WebView2. It ships with Windows 11 and with most updated Windows 10 installs;
             if the panel stays blank, install the Evergreen runtime from Microsoft.
           </li>
-          <li>Rust 1.85 or newer, only if you are building from source.</li>
+          <li>Rust stable with the MSVC or GNU toolchain, only if you are building from source.</li>
         </ul>
 
         <h2>Install</h2>
@@ -59,25 +59,35 @@ export default function GettingStartedPage() {
 
         <h3>Build from source</h3>
         <p>
-          The repository builds two binaries: the app and the helper that owns activation
-          and allowlisted key simulation.
+          The repository builds three processes: the panel, the indexer that owns
+          discovery and the SQLite index, and the helper that owns activation and
+          allowlisted key simulation.
         </p>
         <CodeBlock code={sourceBuild} title="PowerShell" />
 
         <h2>First run</h2>
-        <p>On first launch Nex does five things:</p>
+        <p>On first launch Nex does six things:</p>
         <ol>
           <li>
             Creates <code>{CONFIG_PATH}</code> with the defaults.
           </li>
           <li>Scans the Start menu and installed applications.</li>
-          <li>Creates the Tantivy index and SQLite state in the same folder.</li>
+          <li>
+            Starts <code>NexIndexerProcess.exe</code>, which reads your roots and writes
+            the SQLite index.
+          </li>
           <li>Registers the global hotkey, the Win key unless you change it.</li>
+          <li>
+            Registers the <code>NexHelperV2</code> scheduled task and asks for elevation
+            once, so the hotkey keeps working over elevated windows.
+          </li>
           <li>Adds a tray icon, where quit, restart, and startup controls live.</li>
         </ol>
         <p>
-          Confirm it is running with <code>nex --status</code>. The first index pass on a
-          large drive takes a moment; the panel shows progress while it finishes.
+          Confirm it is running with <code>NexUIProcess.exe --status</code>. The first
+          index pass on a large drive takes a moment; the panel shows progress while it
+          finishes. Declining the elevation prompt leaves Nex working everywhere except
+          elevated windows.
         </p>
 
         <h2>The first search</h2>
@@ -88,6 +98,10 @@ export default function GettingStartedPage() {
           <li>Type an app name. Fuzzy matching handles a missing or swapped letter.</li>
           <li>
             <Kbd>Enter</Kbd> opens the selected result, <Kbd>Esc</Kbd> closes the panel.
+          </li>
+          <li>
+            <Kbd>Tab</Kbd> opens Chat, where the assistant can read, write, and run things
+            with an approval card before each step that touches the disk.
           </li>
           <li>
             Right-click a result for run as admin, copy path, open folder, pin, or
@@ -109,8 +123,9 @@ export default function GettingStartedPage() {
             before the fuzzy match runs.
           </li>
           <li>
-            <code>kind:file</code> and <code>ext:md</code> filter by type.{" "}
-            <code>modified:week</code> and <code>created:month</code> filter by date.
+            <code>@files</code> and <code>ext:md</code> narrow the pool and filter by
+            extension. <code>modified:week</code> and <code>created:month</code> filter by
+            date.
           </li>
           <li>
             <code>AND</code>, <code>OR</code>, <code>NOT</code> combine terms. A leading{" "}
@@ -131,9 +146,9 @@ export default function GettingStartedPage() {
         <p>
           Another app may own the combination. Change <code>hotkey</code> in the config
           file to <code>&quot;Ctrl+Space&quot;</code> or{" "}
-          <code>&quot;Ctrl+Shift+Space&quot;</code>, save, and run{" "}
-          <code>nex --restart</code>. The Win key alone is safe because Nex registers it
-          through a helper instead of the shell.
+          <code>&quot;Ctrl+Shift+Space&quot;</code> and save; the hotkey re-registers
+          without a restart. The Win key alone is safe because Nex registers it through a
+          helper instead of the shell.
         </p>
         <h3>The panel is blank</h3>
         <p>

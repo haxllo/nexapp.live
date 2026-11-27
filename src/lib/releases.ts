@@ -28,21 +28,10 @@ const asset = (
 };
 
 export const latestAssets: ReleaseAsset[] = [
-  asset("2.30.0", "setup.exe", "Installer", "6.9 MB", "installer"),
-  asset("2.30.0", ".zip", "Portable zip", "7.3 MB", "portable-zip"),
-  asset("2.30.0", "manifest.json", "Update manifest", "3.0 KB", "update-manifest"),
+  asset("3.4.1", "setup.exe", "Installer", "9.6 MB", "installer"),
+  asset("3.4.1", ".zip", "Portable zip", "11.8 MB", "portable-zip"),
+  asset("3.4.1", "manifest.json", "Update manifest", "3.0 KB", "update-manifest"),
 ];
 
-/** Homepage copy can differ from the longer changelog entry. */
-const homeSummary: Record<string, string> = {
-  "2.28.0":
-    "The search panel is no longer a page painted over a blur. It is drawn natively as a pane of glass: what is behind it bends into the edges, the rim picks up light on all four sides, and the whole thing sits above a soft…",
-};
-
 /** The four releases summarised on the homepage. */
-export const homeReleases = changelogDetailed
-  .slice(0, 4)
-  .map((release) => ({
-    ...release,
-    summary: homeSummary[release.version] ?? release.summary,
-  }));
+export const homeReleases = changelogDetailed.slice(0, 4);

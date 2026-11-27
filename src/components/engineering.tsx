@@ -10,17 +10,17 @@ export function Engineering() {
         <div className="ln-head-row">
           <h2 className="ln-h2">Glass, rendered, not painted.</h2>
           <p className="ln-lede">
-            <strong>Version 2.28 stopped faking the blur.</strong> The panel captures the
-            desktop behind it, bends that image at the rim, then draws its own contact shadow.
-            If the GPU path cannot start, it falls back to an opaque surface instead of a blank
-            window.
+            <strong>The panel samples the desktop behind it.</strong> Glass bends that
+            image at the rim; acrylic frosts it evenly. Either way the material is drawn
+            rather than painted, and if the GPU path cannot start, Nex falls back to an
+            opaque surface instead of a blank window.
           </p>
         </div>
         <div className="ln-stats">
-          <div className="ln-stat" data-testid="stat-v2.28.0">
-            <b className="ln-gradient-text">7.1 MB</b>
+          <div className="ln-stat" data-testid="stat-v3.4.1">
+            <b className="ln-gradient-text">9.6 MB</b>
             <span>Installer, x64</span>
-            <code>v2.28.0</code>
+            <code>v3.4.1</code>
           </div>
           <div className="ln-stat" data-testid="stat-active_memory_target_mb">
             <b className="ln-gradient-text">72 MB</b>
@@ -28,7 +28,7 @@ export function Engineering() {
             <code>active_memory_target_mb</code>
           </div>
           <div className="ln-stat" data-testid="stat-index_max_items_total">
-            <b className="ln-gradient-text">120k</b>
+            <b className="ln-gradient-text">500k</b>
             <span>Indexed items, default cap</span>
             <code>index_max_items_total</code>
           </div>
@@ -105,9 +105,9 @@ export function Engineering() {
               >
                 <path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z" />
               </svg>
-              Everything SDK
+              NTFS discovery
             </h3>
-            <p>Optional file index from Voidtools, when running.</p>
+            <p>The master file table read directly, with a directory walk as fallback.</p>
           </div>
           <div className="ln-stack-item">
             <h3>
