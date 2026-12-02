@@ -140,24 +140,28 @@ export default function ChangelogPage() {
             <h2>Earlier releases</h2>
           </div>
           <p className="text-[12.5px] text-faint">
-            Version and date. Release notes for each are on GitHub.
+            One row per month, newest first. Each version links to its release notes on
+            GitHub.
           </p>
 
           <div className="pg-months mt-5">
             {earlierGroups.map((group) => (
               <div key={group.label} className="pg-month">
-                <h4>{group.label}</h4>
+                <h4>
+                  {group.label}
+                  <span>{group.releases.length}</span>
+                </h4>
                 <ul>
                   {group.releases.map((release) => (
                     <li key={release.version}>
                       <a
                         href={release.url}
+                        title={`${release.version} — ${release.date}`}
                         data-testid={`changelog-earlier-${versionSlug(release.version)}`}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
                         {`v${release.version}`}
-                        <span>{release.date}</span>
                       </a>
                     </li>
                   ))}
